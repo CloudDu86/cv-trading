@@ -1,0 +1,56 @@
+# CV-Trading: Multi-Timeframe Resonance Model Configuration
+# =========================================================
+
+data:
+  symbol: "QQQ"
+  timeframes: ["1d", "4h", "1h"]
+  anchor_tf: "1h"
+  lookback: 60
+  data_dir: "data"
+
+rendering:
+  image_size: 224
+  dpi: 100
+  up_color: "#00FF00"
+  down_color: "#FF0000"
+  background: "black"
+  candle_linewidth: 2.0
+  volume: true
+
+# Computed from our dataset (scripts/02b_compute_norm_stats.py)
+# DO NOT replace with ImageNet defaults — our images are black-background charts
+normalization:
+  mean: [0.033194, 0.033748, 0.000000]
+  std:  [0.157937, 0.159403, 1.000000]  # Blue channel std=1.0: no blue pixels, avoids div-by-zero
+
+labeling:
+  method: "forward_return"
+  horizon: 5          # 5 x 1h candles ahead
+  threshold: 0.006    # 0.6% minimum move
+
+dataset:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  gap_candles: 60     # Gap between splits = lookback window (60 x 1h ≈ 9 trading days)
+  num_workers: 8
+
+training:
+  batch_size: 64
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-3
+  epochs: 50
+  early_stopping_patience: 10
+  grad_clip_norm: 1.0
+  label_smoothing: 0.0
+  augment: false                  # RandomErasing on training set
+  loss: "cross_entropy_weighted"
+  scheduler: "cosine"              # Plain cosine decay, no restarts
+  scheduler_T0: 10                 # (only used if scheduler=cosine_warm_restarts)
+  scheduler_Tmult: 2
+
+model:
+  arch: "quantvisionnet_fusion"   # Custom 4-layer CNN x3 branches + cross-attention
+  num_classes: 3
+  dropout_fc1: 0.4
+  dropout_fc2: 0.2

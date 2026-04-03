@@ -1,0 +1,9 @@
+[project]
+name = "cv-trading"
+version = "0.1.0"
+description = "CV-based quantitative trading model with multi-timeframe resonance"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

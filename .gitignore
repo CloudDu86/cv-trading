@@ -1,0 +1,58 @@
+# Claude Code internal files
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+cv_trading_env/
+venv/
+.venv/
+env/
+
+# Data — large files, not tracked
+data/raw/
+data/raw_csv/
+data/processed/
+data/BackUp/
+data/images/
+data/images_naked_baseline/
+data/cache/
+data/labels/
+data/*.csv
+data/*.parquet
+
+# Model checkpoints — too large for git
+outputs/models/*.pt
+outputs/models/*.pth
+
+# Logs and predictions — generated artifacts
+outputs/logs/
+outputs/predictions/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / API keys
+.env
+*.key
+secrets.yaml
